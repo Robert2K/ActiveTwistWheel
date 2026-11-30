@@ -1044,3 +1044,189 @@ html, body, body * { font-family: Arial, sans-serif; }
     font-size: clamp(17px, 4vw, 23px) !important;
   }
 }
+
+/* Active-Twist-Wheel profile controls: localized custom buttons, no browser-native file button. */
+.wheel-center .profile-picture-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wheel-center .profile-load-note {
+  display: block;
+  max-width: 90%;
+  white-space: pre-line;
+  font-size: clamp(5px, .72vw, 9px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-weight: 800;
+  text-align: center;
+  background: rgba(189,124,32,.92);
+  color: #fff;
+  padding: 3px 5px;
+  border-radius: 8px;
+}
+
+.wheel-center .profile-upload-button,
+.wheel-center .profile-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90%;
+  min-height: 22px;
+  margin: 3px 1px 0;
+  padding: 3px 7px;
+  border: 1px solid rgba(255,230,165,.85);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff0b0, #d69a36);
+  color: #321b3c;
+  font: 800 clamp(6px, .8vw, 10px)/1.1 Arial, sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,.28);
+}
+
+.wheel-center .profile-delete-button {
+  background: linear-gradient(180deg, #fff, #e8dce9);
+}
+
+.wheel-center .profile-upload-status {
+  display: block;
+  max-width: 90%;
+  font-size: clamp(5px, .65vw, 8px);
+  line-height: 1.1;
+}
+
+.wheel-center .profile-center-image {
+  display: block;
+  width: 78%;
+  height: 78%;
+  max-width: 78%;
+  max-height: 78%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  border: 3px solid #fff4ca;
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.45);
+  z-index: 4;
+}
+
+.wheel-center .profile-center-image[hidden] {
+  display: none;
+}
+
+.wheel-center.has-profile-image .profile-center-label,
+.wheel-center.has-profile-image .profile-load-note,
+.wheel-center.has-profile-image .profile-upload-button,
+.wheel-center.has-profile-image .profile-upload-status {
+  display: none;
+}
+
+.wheel-center.has-profile-image .profile-delete-button {
+  position: absolute;
+  z-index: 5;
+  right: 2%;
+  bottom: 2%;
+  min-height: 17px;
+  padding: 2px 5px;
+  font-size: clamp(5px, .65vw, 8px);
+}
+
+@media (max-width: 600px) {
+  .wheel-center .profile-load-note { font-size: clamp(5px, 1.35vw, 8px); }
+  .wheel-center .profile-upload-button,
+  .wheel-center .profile-delete-button { font-size: clamp(6px, 1.5vw, 9px); }
+  .wheel-center .profile-center-image { width: 78%; height: 78%; }
+}
+
+
+/* Wheel typography update: double the 16 radial game labels and their icons. */
+.wheel-label-content b {
+  font-size: clamp(12px, 1.9vw, 22px) !important;
+  letter-spacing: -.035em !important;
+}
+.wheel-label-content .wheel-game-icon {
+  width: 68px !important;
+  height: 68px !important;
+  font-size: clamp(50px, 6vw, 76px) !important;
+}
+@media (max-width: 850px) {
+  .wheel-label-content b { font-size: clamp(12px, 2.3vw, 18px) !important; }
+  .wheel-label-content .wheel-game-icon {
+    width: 54px !important; height: 54px !important;
+    font-size: clamp(42px, 6.4vw, 62px) !important;
+  }
+}
+@media (max-width: 480px) {
+  .wheel-label-content b { font-size: clamp(10px, 2.7vw, 14px) !important; }
+  .wheel-label-content .wheel-game-icon {
+    width: 44px !important; height: 44px !important;
+    font-size: clamp(34px, 8vw, 46px) !important;
+  }
+}
+
+/* Unterer Inhaltsbereich: Spielregeln links, Motivation rechts. */
+.lower-content-layout {
+  width: min(1500px, calc(100% - 36px));
+  margin: 12px auto 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: start;
+}
+.lower-content-layout .rules-workspace {
+  width: 100%;
+  margin: 0;
+  display: block;
+  min-width: 0;
+}
+.lower-content-layout .rules-intro {
+  padding: 8px 2px 16px;
+}
+.lower-content-layout .rules-intro > p:last-child {
+  max-width: none;
+}
+.lower-content-layout .rules-card,
+.lower-content-layout .alternative-editor {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.motivation-workspace {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.motivation-card {
+  border: 1px solid rgba(245,207,103,.45);
+  border-radius: 22px;
+  padding: clamp(18px, 2.5vw, 28px);
+  background: linear-gradient(150deg, rgba(52,34,77,.96), rgba(26,17,45,.97));
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+.motivation-card h2 {
+  margin: 6px 0 18px;
+  color: #fff3d1;
+  font: 800 clamp(1.35rem, 2vw, 1.85rem)/1.2 "Playfair Display", Georgia, serif;
+}
+.motivation-copy p {
+  margin: 0 0 14px;
+  color: #e2d9ed;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.motivation-copy p:last-child { margin-bottom: 0; }
+@media (max-width: 1000px) {
+  .lower-content-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(720px, calc(100% - 28px));
+  }
+  .motivation-workspace { margin-top: 0; }
+}
