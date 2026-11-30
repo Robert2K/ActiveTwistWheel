@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17102d">
+  <title>Glücksrad – Spiele für Seniorenheime & Animation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="top-settings" aria-label="App-Einstellungen">
+    <div class="setting-group language-setting">
+      <label for="languageSelect" id="languageLabel">Sprache / Language</label>
+      <select id="languageSelect">
+        <option value="en">English</option>
+        <option value="pl">Polski</option>
+        <option value="de" selected>Deutsch</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <div class="setting-group font-setting">
+      <label for="fontScale" id="fontScaleLabel">Schriftgröße / Font size: <output id="fontScaleValue">60%</output></label>
+      <input id="fontScale" type="range" min="1" max="100" value="60" step="1">
+      <div class="font-range"><span>1% · Arial 8</span><span>100% · Arial 30</span></div>
+    </div>
+  </nav>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">✦</div>
+    <div>
+      <p class="eyebrow" id="tagline">Gemeinsam spielen · Gemeinsam lachen</p>
+      <h1 id="mainTitle">Gemeinsam-Aktiv</h1>
+      <p class="subtitle" id="subtitle">16 Spielideen für Seniorenheime und Animation</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="wheel-panel" aria-label="Interaktives Glücksrad">
+      <div class="wheel-stage">
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="wheel-rim">
+          <div class="wheel" id="wheel" role="img" aria-label="Glücksrad mit 16 Spielfeldern">
+            <div class="wheel-labels" id="wheelLabels"></div>
+            <div class="wheel-center">
+              <span class="center-spark">✦</span>
+              <strong>GLÜCKS<br>RAD</strong>
+              <small>SPIELE-AKTION</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="spin-button" id="spinButton" type="button">
+          <span class="spin-icon">⟳</span>
+          <span id="spinButtonLabel">Jetzt drehen</span>
+        </button>
+        <div class="sound-controls">
+          <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound: Ein</button>
+          <button class="sound-toggle sound-test" id="soundTest" type="button">▶ Sound testen</button>
+          <label for="soundVolume" id="soundVolumeLabel">Lautstärke</label>
+          <input id="soundVolume" type="range" min="0" max="100" value="85">
+        </div>
+        <p class="helper" id="helperText">Das Rad entscheidet, welches Spiel als Nächstes gespielt wird.</p>
+      </div>
+
+      <div class="result-card" id="resultCard" aria-live="polite" hidden>
+        <div class="result-kicker" id="resultKicker">Das Glück hat entschieden</div>
+        <h2 id="resultTitle">Schach</h2>
+        <p id="resultDescription"></p>
+        <button class="again-button" id="closeResult" type="button">Weiter zum Glücksrad</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="panel-heading">
+        <span class="heading-star">✦</span>
+        <div>
+          <p class="eyebrow" id="overviewTitle">Auf einen Blick</p>
+          <h2 id="fieldsTitle">Die 16 Felder</h2>
+        </div>
+      </div>
+      <ol class="game-list" id="gameList"></ol>
+      <div class="tip-box">
+        <span class="tip-icon">☀</span>
+        <p><strong id="tipTitle">Animationstipp</strong><br><span id="tipText">Spiele können an Alter, Beweglichkeit und Gruppengröße angepasst werden. Wichtig ist der gemeinsame Spaß!</span></p>
+      </div>
+    </aside>
+  </main>
+
+
+  <section class="rules-workspace" aria-labelledby="rulesHeading">
+    <div class="rules-intro">
+      <p class="eyebrow" id="rulesEyebrow">Spielanleitungen & Anpassungen</p>
+      <h2 id="rulesHeading">Spielregeln für die gemeinsame Runde</h2>
+      <p id="rulesIntroText">Wähle ein Spiel aus der Liste oder drehe das Rad. Zu jedem Spiel findest du eine kurze, eigenständig formulierte Anleitung mit Material, Gruppengröße und Ablauf.</p>
+    </div>
+    <div class="rules-card" id="rulesCard">
+      <div class="rules-card-top">
+        <div>
+          <p class="result-kicker" id="ruleCategory">Spielanleitung</p>
+          <h3 id="ruleTitle">Schach</h3>
+        </div>
+        <span class="rule-chip" id="ruleMeta">2 Personen · ca. 20–60 Min.</span>
+      </div>
+      <div class="rule-columns">
+        <div>
+          <h4 id="materialsHeading">Material</h4>
+          <p id="ruleMaterials"></p>
+        </div>
+        <div>
+          <h4 id="goalHeading">Spielziel</h4>
+          <p id="ruleGoal"></p>
+        </div>
+      </div>
+      <h4 id="stepsHeading">Spielablauf</h4>
+      <ol id="ruleSteps" class="rule-steps"></ol>
+      <div class="adapt-box">
+        <h4 id="adaptHeading">Tipps für Senioren- und Betreuungsgruppen</h4>
+        <p id="ruleAdapt"></p>
+      </div>
+      <p class="rules-note" id="rulesNote">Hinweis: Dies sind kompakte, neu formulierte Spielübersichten und keine vollständigen offiziellen Regelhefte. Bei gekauften Brettspielen gelten für Sonderfälle die beiliegenden Herstellerregeln.</p>
+    </div>
+
+    <div class="alternative-editor" id="alternativeEditor" hidden>
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow" id="altEyebrow">Deine Spielidee · frei anpassbar</p>
+          <h3 id="alternativeHeading">Alternatives Spiel – Variante A</h3>
+          <p id="altIntro">Die Web-App schlägt eine Spielidee vor. Organisatoren, Veranstalter, Pflegekräfte und Senioren-Animatoren können Titel und Regeln bearbeiten und auf diesem Gerät speichern.</p>
+        </div>
+        <span class="edit-icon">✎</span>
+      </div>
+      <label for="alternativeTitle" id="alternativeNameLabel">Name der Spielidee</label>
+      <input id="alternativeTitle" type="text" maxlength="90">
+      <label for="alternativeRules" id="alternativeRulesLabel">Spielregeln und Ablauf</label>
+      <textarea id="alternativeRules" rows="7"></textarea>
+      <div class="editor-actions">
+        <button type="button" class="suggest-button" id="suggestAlternative">Neue Regelidee vorschlagen</button>
+        <button type="button" class="save-button" id="saveAlternative">Änderungen speichern</button>
+        <button type="button" class="reset-button" id="resetAlternative">Vorschlag wiederherstellen</button>
+      </div>
+      <p class="save-status" id="saveStatus" aria-live="polite">Noch nicht gespeicherte Änderungen.</p>
+      <p class="storage-note" id="storageNote">Speicherung: lokal im Browser dieses Geräts (Local Storage). Für andere Geräte oder Teammitglieder ist eine gemeinsame Datenbank erforderlich.</p>
+    </div>
+  </section>
+
+  <audio id="soundSpin" src="audio/wheel_spin.mp3" preload="auto" loop></audio>
+  <audio id="soundAccelerate" src="audio/wheel_accelerate.mp3" preload="auto"></audio>
+  <audio id="soundBrake" src="audio/wheel_brake.mp3" preload="auto"></audio>
+  <audio id="soundApplause" src="audio/result_applause.mp3" preload="auto"></audio>
+
+  <footer class="site-footer">
+    <button type="button" class="scroll-top-button" id="scrollTopButton">Nach oben scrollen ↑</button>
+    <div class="footer-meta">
+      <strong id="footerCopyright">© 2026 Robert Kroll</strong>
+      <span id="footerVersion">Version: 0.07</span>
+      <strong id="footerContact">Kontakt:</strong>
+      <a href="https://www.linkedin.com/in/robert-kroll-41583727b/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/robert-kroll-41583727b/</a>
+      <span id="footerRole">(Robert Kroll : WebDeveloper <.py .js .html .css .c++ .c#>)</span>
+    </div>
+  </footer>
+
+  <script>
+    const games = [
+      { name:"Noch einmal drehen", short:"Noch einmal\ndrehen", icon:"🔄", color:"#e83d45", description:"Das Glücksrad wird sofort ein weiteres Mal gedreht." },
+      { name:"Schach", short:"Schach", icon:"♟️", color:"#783fc1", description:"Ein strategisches Brettspiel für zwei Personen." },
+      { name:"Dame (Warcaby)", short:"Dame\n(Warcaby)", icon:"⚫", color:"#2676d9", description:"Ein taktisches Spiel mit diagonalen Zügen und Schlagzügen." },
+      { name:"Alternatives Spiel – Variante A", short:"Alternatives\nSpiel A", icon:"🎲", color:"#f3c832", description:"Eine von der Web-App vorgeschlagene Spielidee, die der Veranstalter individuell bearbeiten kann.", alternative:"A" },
+      { name:"Das verrückte Labyrinth", short:"Das verrückte\nLabyrinth", icon:"🧩", color:"#269b55", description:"Ein Such- und Orientierungsabenteuer mit verschiebbaren Gängen." },
+      { name:"Ubongo", short:"Ubongo", icon:"🔷", color:"#f07824", description:"Ein Legespiel, bei dem Formen passend in eine Fläche gelegt werden." },
+      { name:"Live-Karaoke", short:"Live-\nKaraoke", icon:"🎤", color:"#ed4b9e", description:"Gemeinsam bekannte Lieder singen und musikalische Erinnerungen teilen." },
+      { name:"Mensch ärgere dich nicht", short:"Mensch ärgere\ndich nicht", icon:"🎯", color:"#1d9fc7", description:"Ein Würfel- und Laufspiel mit Figuren auf einem Spielbrett." },
+      { name:"Monopoly", short:"Monopoly", icon:"🏠", color:"#8a48c8", description:"Ein Handels- und Grundstücksspiel mit Kaufen, Mieten und Tauschen." },
+      { name:"Alternatives Spiel – Variante B", short:"Alternatives\nSpiel B", icon:"🎭", color:"#f0c52d", description:"Eine von der Web-App vorgeschlagene Spielidee, die der Veranstalter individuell bearbeiten kann.", alternative:"B" },
+      { name:"Cluedo", short:"Cluedo", icon:"🔎", color:"#2468bd", description:"Ein Deduktionsspiel, in dem gemeinsam ein Kriminalfall aufgeklärt wird." },
+      { name:"Die Siedler von Catan", short:"Die Siedler\nvon Catan", icon:"🌴", color:"#299b55", description:"Ein Aufbauspiel mit Rohstoffen, Straßen und Siedlungen." },
+      { name:"Risiko", short:"Risiko", icon:"🌍", color:"#d72e36", description:"Ein Strategiespiel um Gebiete, Bündnisse und taktische Entscheidungen." },
+      { name:"Carcassonne", short:"Carcassonne", icon:"🏰", color:"#149b9b", description:"Ein Legespiel, bei dem gemeinsam eine Landschaft entsteht." },
+      { name:"Tabu", short:"Tabu", icon:"💬", color:"#7c3bb4", description:"Ein Erklärspiel, bei dem Begriffe ohne bestimmte Wörter beschrieben werden." },
+      { name:"Alternatives Spiel – Variante C", short:"Alternatives\nSpiel C", icon:"✨", color:"#e84d9d", description:"Eine von der Web-App vorgeschlagene Spielidee, die der Veranstalter individuell bearbeiten kann.", alternative:"C" }
+    ];
+
+    const rules = {
+      "Schach": {
+        meta:"2 Personen · ca. 20–60 Min.", materials:"Schachbrett mit 32 Figuren.",
+        goal:"Den gegnerischen König so unter Druck setzen, dass er nicht mehr entkommen kann (Schachmatt).",
+        steps:["Beide Personen stellen ihre Figuren in der üblichen Grundaufstellung auf; die hellen Felder liegen rechts unten.","Die Spielenden ziehen abwechselnd eine Figur. Jede Figurenart bewegt sich auf ihre eigene Weise.","Eine Figur darf nicht auf ein Feld ziehen, das von einer eigenen Figur besetzt ist. Gegnerische Figuren können unter Beachtung der Zugregeln geschlagen werden.","Die Partie endet durch Schachmatt oder beispielsweise ein Remis. Für eine Betreuungsrunde kann auch eine gemeinsame Schachaufgabe gewählt werden."],
+        adapt:"Große Figuren und ein kontrastreiches Brett verwenden. Züge laut beschreiben, ausreichend Bedenkzeit geben oder gemeinsam als Gruppe gegen eine betreuende Person spielen."
+      },
+      "Dame (Warcaby)": {
+        meta:"2 Personen · ca. 15–30 Min.", materials:"Damebrett und 12 Spielsteine pro Person (je nach Brettvariante).",
+        goal:"Alle gegnerischen Steine schlagen oder so blockieren, dass die Gegenseite nicht mehr ziehen kann.",
+        steps:["Die Steine stehen auf den dunklen Feldern der jeweils drei vorderen Reihen.","Abwechselnd wird ein Stein diagonal um ein Feld nach vorne auf ein freies Feld gezogen.","Ein gegnerischer Stein kann übersprungen und vom Brett genommen werden, wenn das Feld dahinter frei ist. Mehrfachsprünge sind je nach vereinbarter Variante möglich.","Erreicht ein Stein die gegenüberliegende Grundreihe, wird er zur Dame und erhält erweiterte Zugmöglichkeiten nach der verwendeten Haus- oder Turniervariante."],
+        adapt:"Vor Beginn klären, welche Dame-Regelvariante gilt. Ein größeres Brett, gut unterscheidbare Steine und gemeinsames Ansagen der Züge erleichtern die Teilnahme."
+      },
+      "Das verrückte Labyrinth": {
+        meta:"2–4 Personen · ca. 20–30 Min.", materials:"Labyrinth-Spielbrett, verschiebbare Gänge, Spielfiguren und Zielkarten.",
+        goal:"Die eigenen geheimen Ziele im wandelbaren Labyrinth erreichen und anschließend zum Startbereich zurückkehren (je nach Ausgabe).",
+        steps:["Alle wählen eine Spielfigur und erhalten verdeckt ihre Zielkarten.","Wer an der Reihe ist, schiebt zuerst eine Gangkachel an einer erlaubten Stelle ins Brett; eine andere Kachel wird dadurch herausgeschoben.","Anschließend zieht die Figur so weit wie gewünscht durch zusammenhängende offene Gänge.","Wer das gesuchte Symbol erreicht, zeigt die passende Zielkarte und nimmt das nächste Ziel in Angriff. Die genaue Ziel- und Endregel richtet sich nach der Ausgabe."],
+        adapt:"Für eine kooperative Runde werden Ziele offen ausgelegt und gemeinsam gesucht. Bei eingeschränkter Feinmotorik kann eine Person die Kachel auf Zuruf der Gruppe verschieben."
+      },
+      "Ubongo": {
+        meta:"1–4 Personen · ca. 20–30 Min.", materials:"Ubongo-Aufgabenkarten, passende Legeteile und gegebenenfalls Sanduhr oder Timer.",
+        goal:"Die vorgegebene Fläche mit den ausgewählten Formen lückenlos ausfüllen.",
+        steps:["Jede Person erhält eine Aufgabenkarte und die darauf angezeigten Legeteile.","Alle versuchen, die Fläche passend und ohne Überlappung zu bedecken.","In der Original-Spielrunde kann ein Zeitlimit gelten; für eine entspannte Runde wird ohne Zeitdruck gelegt.","Nach jeder Aufgabe werden die Lösungen gemeinsam angesehen und die nächste Aufgabe gewählt."],
+        adapt:"Mit einfachen Aufgaben beginnen und die Zeitmessung weglassen. Auch Zweierteams können gemeinsam knobeln; Formen vorher sortieren und gut sichtbar hinlegen."
+      },
+      "Live-Karaoke": {
+        meta:"2–20 Personen oder mehr · ca. 15–45 Min.", materials:"Musikquelle, Lautsprecher, Mikrofon (optional), Liedtexte in gut lesbarer Schrift.",
+        goal:"Gemeinsam singen, Erinnerungen wecken und Freude an Musik erleben – es gibt keine Verlierer.",
+        steps:["Die Gruppe wählt bekannte Lieder aus einer vorbereiteten, passenden Playlist.","Eine Person startet die Musik; Liedtext wird auf einem Bildschirm angezeigt oder gut lesbar verteilt.","Alle dürfen mitsingen, summen, klatschen oder einfach zuhören.","Nach jedem Lied kann die Gruppe das nächste Lied wählen oder kurz erzählen, welche Erinnerung sie damit verbindet."],
+        adapt:"Lautstärke angenehm halten und Hörgeräte berücksichtigen. Niemand muss allein singen. Auf persönliche, kulturelle und religiöse Vorlieben achten und nur rechtmäßig verfügbare Musik verwenden."
+      },
+      "Mensch ärgere dich nicht": {
+        meta:"2–4 Personen · ca. 20–40 Min.", materials:"Spielbrett, vier Figuren pro Person und ein Würfel.",
+        goal:"Die eigenen vier Figuren einmal um den Spielweg herum in die Zielfelder bringen.",
+        steps:["Alle stellen ihre Figuren in das eigene Startfeld. Wer beginnt, wird ausgelost oder ausgewürfelt.","Reihum wird gewürfelt und eine eigene Figur entsprechend der Augenzahl bewegt.","Nach den Regeln der verwendeten Ausgabe muss meist eine Sechs gewürfelt werden, um eine Figur auf das Startfeld zu setzen.","Landet eine Figur auf einem Feld mit einer gegnerischen Figur, wird diese üblicherweise zurück auf ihren Startbereich gesetzt. Wer alle Figuren im Ziel hat, gewinnt."],
+        adapt:"Vorher eine kürzere Runde vereinbaren, zum Beispiel mit weniger Zielfiguren. Würfel mit großen Punkten verwenden und Spielzüge bei Bedarf gemeinsam zählen."
+      },
+      "Monopoly": {
+        meta:"2–6 Personen · ca. 60–180 Min. (Kurzrunde möglich)", materials:"Monopoly-Spielbrett der jeweiligen Ausgabe, Spielfiguren, Würfel, Besitzkarten und Spielgeld.",
+        goal:"Durch Kaufen, Tauschen und Mieteinnahmen Vermögen aufbauen; in der klassischen Partie sollen die Mitspielenden zahlungsunfähig werden.",
+        steps:["Alle wählen eine Figur und erhalten das Startkapital nach der Anleitung der verwendeten Ausgabe.","Reihum würfeln und die Figur bewegen. Das Feld wird entsprechend seiner Art ausgeführt.","Freie Grundstücke können nach den Regeln gekauft werden; gehören sie jemand anderem, kann Miete fällig werden.","Häuser, Hotels und Handel erweitern die Möglichkeiten. Die Partie endet nach den vereinbarten Endbedingungen."],
+        adapt:"Eine Kurzversion mit weniger Grundstücken und festgelegter Spieldauer vereinbaren. Geldbeträge durch eine Bankperson verwalten lassen; niemand sollte wegen finanzieller Sorgen unter Druck geraten."
+      },
+      "Die Siedler von Catan": {
+        meta:"3–4 Personen (Grundspiel) · ca. 60–90 Min.", materials:"Catan-Spielmaterial der jeweiligen Ausgabe: Landschaftsfelder, Zahlenchips, Straßen, Siedlungen, Städte, Würfel und Rohstoffkarten.",
+        goal:"Durch geschicktes Sammeln und Tauschen von Rohstoffen Siedlungen und Städte bauen und die erforderlichen Siegpunkte erreichen.",
+        steps:["Das Spielfeld wird aus Landschaftsfeldern aufgebaut; Start-Siedlungen und Straßen werden nach der Anleitung platziert.","In jedem Zug werden zwei Würfel geworfen. Die passenden Landschaften produzieren Rohstoffe für angrenzende Siedlungen oder Städte.","Mit Rohstoffen können Straßen, Siedlungen, Städte oder Entwicklungskarten erworben werden.","Handel mit Mitspielenden und – nach den Regeln – mit dem Vorrat ist möglich. Wer die benötigte Punktzahl erreicht und seinen Zug beendet, gewinnt."],
+        adapt:"Für eine erste Runde die Rohstoffarten gemeinsam benennen und offen sortieren. Die Gruppe kann als Team spielen und gemeinsam Bauentscheidungen treffen."
+      },
+      "Cluedo": {
+        meta:"2–6 Personen · ca. 30–60 Min.", materials:"Cluedo-Spielmaterial der jeweiligen Ausgabe: Spielbrett, Figuren, Karten, Notizzettel und Würfel.",
+        goal:"Durch Ausschlussverfahren herausfinden, welche Person, welcher Ort und welcher Gegenstand zum geheimen Fall gehören.",
+        steps:["Die Fallkarten werden nach Kategorien getrennt; je eine Karte jeder Kategorie wird verdeckt in den Lösungsumschlag gelegt.","Die übrigen Karten werden verteilt. Alle notieren, welche Möglichkeiten dadurch ausgeschlossen werden können.","Wer an der Reihe ist, bewegt sich nach den Regeln der Ausgabe und kann eine Vermutung zu Person, Ort und Gegenstand äußern.","Andere Spielende prüfen die Vermutung in der vorgeschriebenen Reihenfolge und zeigen gegebenenfalls geheim eine passende Karte. Wer die Lösung sicher kennt, erhebt Anklage."],
+        adapt:"Notizblätter mit großen Symbolen und Schrift vorbereiten. Als Gruppenrätsel können Hinweise gemeinsam besprochen werden; die Spielleitung unterstützt beim Lesen und Notieren."
+      },
+      "Risiko": {
+        meta:"2–5 Personen (je nach Ausgabe) · ca. 60–180 Min.", materials:"Risiko-Spielbrett, Armeen/Figuren, Gebietskarten und Würfel.",
+        goal:"Je nach Spielvariante geheime oder gemeinsame Missionsziele erfüllen beziehungsweise Gebiete kontrollieren.",
+        steps:["Das Spielbrett wird vorbereitet und die Gebiete werden nach den Regeln der Ausgabe verteilt.","Zu Beginn eines Zuges erhält die aktive Person Verstärkungen entsprechend ihrer Gebiete und gegebenenfalls weiterer Boni.","Armeen können in benachbarte Gebiete bewegt werden; Angriffe werden mit Würfeln nach den Kampfregeln entschieden.","Am Ende des Zuges können Einheiten verschoben und – falls vorgesehen – Gebietskarten gezogen werden. Siegbedingung und Missionsziele richten sich nach der gewählten Variante."],
+        adapt:"Für eine Betreuungsrunde eine vereinfachte Karte mit wenigen Gebieten nutzen oder eine kooperative Teammission spielen. Konfliktfreudige oder belastende Situationen vermeiden."
+      },
+      "Carcassonne": {
+        meta:"2–5 Personen (je nach Ausgabe) · ca. 30–45 Min.", materials:"Landschaftsplättchen, Spielfiguren (Gefolgsleute) und Wertungsübersicht.",
+        goal:"Durch geschicktes Anlegen von Landschaftsplättchen Punkte für Straßen, Städte, Klöster und Wiesen sammeln.",
+        steps:["Ein Startplättchen wird ausgelegt; die übrigen Plättchen liegen verdeckt als Vorrat bereit.","Wer an der Reihe ist, zieht ein Plättchen und legt es passend an bereits liegende Landschaftskanten an.","Optional kann eine eigene Figur auf einen geeigneten, noch nicht besetzten Bereich des gerade gelegten Plättchens gesetzt werden.","Fertiggestellte Landschaftsbereiche werden gewertet. Am Ende erfolgt die Schlusswertung nach der Anleitung der Ausgabe."],
+        adapt:"Gemeinsam eine Landschaft ohne Wettbewerb aufbauen. Plättchen gut erreichbar auslegen und Wertungen sichtbar mit einfachen Beispielen erklären."
+      },
+      "Tabu": {
+        meta:"4 Personen oder mehr · ca. 20–40 Min.", materials:"Begriffskarten, Timer und optional Klingel; Papier und Stift für die Punkte.",
+        goal:"Das eigene Team errät möglichst viele Begriffe, während die erklärende Person die verbotenen Wörter vermeidet.",
+        steps:["Die Gruppe teilt sich in zwei Teams. Eine Person erklärt den Begriff auf einer Karte, ohne die dort aufgeführten Tabuwörter zu benutzen.","Das eigene Team rät innerhalb der vereinbarten Zeit. Die erklärende Person darf keine verbotenen Wörter, Wortteile oder Gesten verwenden, soweit dies vorher vereinbart wurde.","Bei einem erratenen Begriff gibt es einen Punkt. Bei einem verbotenen Wort oder einer ausgelassenen Karte wird nach der Hausregel gewertet.","Nach jeder Runde wechselt die erklärende Person; nach mehreren Runden werden die Punkte verglichen."],
+        adapt:"Eigene Karten mit vertrauten Gegenständen, Berufen, Liedern und Alltagsthemen erstellen. Zeitdruck weglassen, größere Schrift nutzen und Hinweise auf Wunsch erlauben."
+      }
+    };
+
+    const alternativeDefaults = {
+      A: { title:"Erinnerungsreise – Was gehört zusammen?", rules:"Spielidee der Web-App: Der Spielleiter legt 6–10 Bildkarten oder Gegenstände bereit, zum Beispiel Küchenutensilien, Urlaubsbilder oder bekannte Alltagsobjekte. Die Gruppe ordnet passende Dinge zusammen und erzählt, welche Erinnerungen sie damit verbindet.\\n\\nAblauf:\\n1. Der Spielleiter zeigt eine Karte oder einen Gegenstand.\\n2. Die Gruppe nennt passende Begriffe, Erinnerungen oder Situationen.\\n3. Gemeinsam werden Paare oder kleine Kategorien gebildet.\\n4. Zum Start jeder neuen Runde verändert der Spielleiter genau eine Regel – zum Beispiel: diesmal nur Gegenstände aus einer bestimmten Zeit, nach Farben sortieren oder reihum antworten.\\n\\nZiel: Gespräche, Erinnerungen und gemeinsames Lachen anregen. Niemand scheidet aus." },
+      B: { title:"Bewegung nach Wahl – Sanfte Aktionsrunde", rules:"Spielidee der Web-App: Eine Person zieht eine Aktionskarte oder nennt eine einfache Bewegung. Alle entscheiden selbst, ob und wie sie mitmachen möchten – im Sitzen oder Stehen.\\n\\nAblauf:\\n1. Der Spielleiter nennt eine angenehme Bewegung, etwa Schultern kreisen, Hände öffnen und schließen oder mit den Füßen tippen.\\n2. Die Gruppe macht die Bewegung nach oder schlägt eine Alternative vor.\\n3. Nach jeder Runde ändert der Spielleiter eine Regel: Bewegung spiegeln, im eigenen Tempo ausführen, mit einem Rhythmus verbinden oder eine Person darf die nächste Bewegung wählen.\\n\\nSicherheit: Keine Bewegung erzwingen. Nur schmerzfreie, individuell geeignete Bewegungen anbieten; bei Unsicherheit auf die Betreuungsvorgaben der Einrichtung achten." },
+      C: { title:"Wortkette – Gemeinsam Geschichten erfinden", rules:"Spielidee der Web-App: Die Gruppe erfindet gemeinsam eine lustige oder schöne Geschichte. Jede Person ergänzt reihum einen Satz oder ein Wort.\\n\\nAblauf:\\n1. Der Spielleiter beginnt mit einem einfachen Satz, zum Beispiel: „An einem sonnigen Morgen fand jemand eine geheimnisvolle Schachtel …“\\n2. Reihum ergänzt jede Person einen Satz, ein Wort oder eine Idee. Passen und Zuhören ist jederzeit erlaubt.\\n3. Der Spielleiter verändert vor jeder neuen Runde eine Regel: Die Geschichte spielt an einem anderen Ort, ein bestimmtes Wort muss vorkommen oder jeder Satz beginnt mit einem vereinbarten Buchstaben.\\n4. Zum Schluss wird die Geschichte gemeinsam noch einmal erzählt.\\n\\nZiel: Fantasie, Sprache und Gemeinschaft fördern. Es gibt keine falschen Antworten." }
+    };
+
+    const STORAGE_KEY = "gluecksrad-alternative-regeln-v1";
+    let savedAlternatives = {};
+    try { savedAlternatives = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (error) { savedAlternatives = {}; }
+
+
+    const translations = {
+      de: {
+        pageTitle:"Gemeinsam-Aktiv – Spiele für Seniorenheime & Animation", mainTitle:"Gemeinsam-Aktiv", tagline:"Ein Dreh für unsere gemeinsame Zeit!", subtitle:"16 Spielideen für Seniorenheime und Animation",
+        spin:"Jetzt drehen", soundOn:"🔊 Sound: Ein", soundOff:"🔇 Sound: Aus", soundTest:"▶ Sound testen", volume:"Lautstärke",
+        helper:"Das Rad entscheidet, welches Spiel als Nächstes gespielt wird.", spinning:"Das Glücksrad dreht sich …", braking:"Das Glücksrad bremst langsam ab …", readyAgain:"Eine neue Runde wartet schon!",
+        resultKicker:"Das Glück hat entschieden", continue:"Weiter zum Glücksrad", overview:"Auf einen Blick", fields:"Die 16 Felder", tipTitle:"Animationstipp",
+        tip:"Spiele können an Alter, Beweglichkeit und Gruppengröße angepasst werden. Wichtig ist der gemeinsame Spaß!",
+        rulesEyebrow:"Spielanleitungen & Anpassungen", rulesTitle:"Spielregeln für die gemeinsame Runde",
+        rulesIntro:"Wähle ein Spiel aus der Liste oder drehe das Rad. Zu jedem Spiel findest du eine kurze Anleitung mit Material, Gruppengröße und Ablauf.",
+        rulesLabel:"Kompakte Spielanleitung", materials:"Material", goal:"Spielziel", steps:"Spielablauf", adapt:"Tipps für Senioren- und Betreuungsgruppen",
+        rulesNote:"Hinweis: Dies sind kompakte, neu formulierte Spielübersichten und keine vollständigen offiziellen Regelhefte. Bei Sonderfällen gelten die Herstellerregeln.",
+        altEyebrow:"Deine Spielidee · frei anpassbar", altIntro:"Die Web-App schlägt eine Spielidee vor. Organisatoren, Veranstalter, Pflegekräfte und Senioren-Animatoren können Titel und Regeln bearbeiten und auf diesem Gerät speichern.",
+        altName:"Name der Spielidee", altRules:"Spielregeln und Ablauf", suggest:"Neue Regelidee vorschlagen", save:"Änderungen speichern", reset:"Vorschlag wiederherstellen",
+        notSaved:"Noch nicht gespeicherte Änderungen.", localStorage:"Speicherung: lokal im Browser dieses Geräts. Für andere Geräte oder Teammitglieder ist eine gemeinsame Datenbank erforderlich.",
+        alternativeChosen:"Die Web-App hat eine alternative Spielvariante ausgewählt. Öffne unten die Spielregeln, um den Vorschlag anzusehen und anzupassen.",
+        actionGoal:"Eine weitere Spielidee zufällig auswählen.", actionStep1:"Die Spielleitung drückt erneut auf „Jetzt drehen“.", actionStep2:"Das Rad wählt ein weiteres Feld aus.",
+        actionAdapt:"Die Gruppe kann gemeinsam entscheiden, ob sie die Zusatzrunde spielen möchte.", footer:"Ein Rad voller Spielideen", footer2:"Für Gruppen, Betreuung und Animation",
+        scrollTop:"Nach oben scrollen ↑",copyright:"© 2026 Robert Kroll",version:"Version: 0.07",contact:"Kontakt:",role:"(Robert Kroll : WebDeveloper <.py .js .html .css .c++ .c#>)",names:["Noch einmal drehen","Schach","Dame (Warcaby)","Alternatives Spiel – Variante A","Das verrückte Labyrinth","Ubongo","Live-Karaoke","Mensch ärgere dich nicht","Monopoly","Alternatives Spiel – Variante B","Cluedo","Die Siedler von Catan","Risiko","Carcassonne","Tabu","Alternatives Spiel – Variante C"],
+        descriptions:["Das Glücksrad wird sofort ein weiteres Mal gedreht.","Ein strategisches Brettspiel für zwei Personen.","Ein taktisches Spiel mit diagonalen Zügen und Schlagzügen.","Eine von der Web-App vorgeschlagene Spielidee, die individuell bearbeitet werden kann.","Ein Such- und Orientierungsabenteuer mit verschiebbaren Gängen.","Ein Legespiel, bei dem Formen passend in eine Fläche gelegt werden.","Gemeinsam bekannte Lieder singen und musikalische Erinnerungen teilen.","Ein Würfel- und Laufspiel mit Figuren auf einem Spielbrett.","Ein Handels- und Grundstücksspiel mit Kaufen, Mieten und Tauschen.","Eine individuell bearbeitbare Spielidee.","Ein Deduktionsspiel, in dem ein Kriminalfall aufgeklärt wird.","Ein Aufbauspiel mit Rohstoffen, Straßen und Siedlungen.","Ein Strategiespiel um Gebiete und taktische Entscheidungen.","Ein Legespiel, bei dem gemeinsam eine Landschaft entsteht.","Ein Erklärspiel, bei dem Begriffe ohne bestimmte Wörter beschrieben werden.","Eine individuell bearbeitbare Spielidee."]
+      },
+      en: {
+        pageTitle:"Gemeinsam-Aktiv – Games for Senior Homes & Activities", mainTitle:"Gemeinsam-Aktiv", tagline:"One spin for our time together!", subtitle:"16 game ideas for senior homes and activity leaders",
+        spin:"Spin now", soundOn:"🔊 Sound: On", soundOff:"🔇 Sound: Off", soundTest:"▶ Test sound", volume:"Volume",
+        helper:"The wheel decides which game comes next.", spinning:"The wheel is spinning …", braking:"The wheel is slowing down …", readyAgain:"Ready for another round!",
+        resultKicker:"The wheel has decided", continue:"Back to the wheel", overview:"At a glance", fields:"The 16 spaces", tipTitle:"Activity tip",
+        tip:"Adapt games to age, mobility and group size. The most important thing is having fun together!",
+        rulesEyebrow:"Game instructions & adjustments", rulesTitle:"Rules for your group session",
+        rulesIntro:"Choose a game from the list or spin the wheel. Each game includes a concise guide to materials, group size and how to play.",
+        rulesLabel:"Quick game guide", materials:"Materials", goal:"Objective", steps:"How to play", adapt:"Tips for senior and care groups",
+        rulesNote:"Note: These are concise, independently written game summaries, not complete official rulebooks. Manufacturer rules apply to special cases.",
+        altEyebrow:"Your game idea · fully editable", altIntro:"The app suggests a game idea. Organisers, care staff and activity leaders can edit its title and rules and save them on this device.",
+        altName:"Game idea title", altRules:"Rules and how to play", suggest:"Suggest another game idea", save:"Save changes", reset:"Restore suggestion",
+        notSaved:"Changes not yet saved.", localStorage:"Saved locally in this browser. A shared database is needed to share changes with other devices or team members.",
+        alternativeChosen:"The app selected an alternative game. Open the rules section below to view and edit the suggestion.",
+        actionGoal:"Choose another game at random.", actionStep1:"The host presses “Spin now” again.", actionStep2:"The wheel selects another space.",
+        actionAdapt:"The group can decide together whether to play the extra round.", footer:"A wheel full of game ideas", footer2:"For groups, care teams and activity leaders",
+        scrollTop:"Scroll to top ↑",copyright:"© 2026 Robert Kroll",version:"Version: 0.07",contact:"Contact:",role:"(Robert Kroll: Web Developer <.py .js .html .css .c++ .c#>)",names:["Spin again","Chess","Draughts (Checkers)","Alternative game – option A","The Crazy Maze","Ubongo","Live karaoke","Ludo","Monopoly","Alternative game – option B","Cluedo","Catan","Risk","Carcassonne","Taboo","Alternative game – option C"],
+        descriptions:["Spin the wheel one more time.","A strategy board game for two players.","A tactical game with diagonal moves and captures.","A game idea suggested by the app and editable by the organiser.","A maze adventure with shifting corridors.","A shape-placement puzzle.","Sing familiar songs together and share musical memories.","A dice-and-race board game.","A property trading and strategy game.","An editable game idea.","A deduction game to solve a mystery.","A resource and settlement building game.","A strategy game about territories and tactics.","A tile-placement game that builds a landscape.","A word-guessing game with forbidden clues.","An editable game idea."]
+      },
+      pl: {
+        pageTitle:"Gemeinsam-Aktiv – Gry dla seniorów i animatorów", mainTitle:"Gemeinsam-Aktiv", tagline:"Jeden obrót dla naszego wspólnego czasu!", subtitle:"16 pomysłów na gry dla seniorów i animatorów",
+        spin:"Zakręć teraz", soundOn:"🔊 Dźwięk: Wł.", soundOff:"🔇 Dźwięk: Wył.", soundTest:"▶ Test dźwięku", volume:"Głośność",
+        helper:"Koło wybierze następną grę.", spinning:"Koło się kręci …", braking:"Koło powoli hamuje …", readyAgain:"Gotowi na kolejną rundę!",
+        resultKicker:"Koło zdecydowało", continue:"Wróć do koła", overview:"W skrócie", fields:"16 pól", tipTitle:"Wskazówka dla animatora",
+        tip:"Dostosuj gry do wieku, sprawności i wielkości grupy. Najważniejsza jest wspólna radość!",
+        rulesEyebrow:"Instrukcje i dostosowania", rulesTitle:"Zasady wspólnej gry",
+        rulesIntro:"Wybierz grę z listy lub zakręć kołem. Każda gra ma krótki opis materiałów, liczby graczy i przebiegu.",
+        rulesLabel:"Krótka instrukcja gry", materials:"Materiały", goal:"Cel gry", steps:"Przebieg gry", adapt:"Wskazówki dla seniorów i opiekunów",
+        rulesNote:"Uwaga: są to krótkie, autorsko sformułowane opisy, a nie pełne oficjalne instrukcje. W szczególnych sytuacjach obowiązują zasady producenta.",
+        altEyebrow:"Twój pomysł na grę · edytowalny", altIntro:"Aplikacja proponuje pomysł na grę. Organizatorzy, opiekunowie i animatorzy mogą edytować nazwę i zasady oraz zapisać je na tym urządzeniu.",
+        altName:"Nazwa gry", altRules:"Zasady i przebieg", suggest:"Zaproponuj inny pomysł", save:"Zapisz zmiany", reset:"Przywróć propozycję",
+        notSaved:"Zmiany nie zostały jeszcze zapisane.", localStorage:"Zapis lokalny w tej przeglądarce. Udostępnianie innym urządzeniom wymaga wspólnej bazy danych.",
+        alternativeChosen:"Aplikacja wylosowała grę alternatywną. Otwórz poniżej zasady, aby zobaczyć i edytować propozycję.",
+        actionGoal:"Wylosuj kolejną grę.", actionStep1:"Prowadzący ponownie naciska „Zakręć teraz”.", actionStep2:"Koło losuje kolejne pole.",
+        actionAdapt:"Grupa może wspólnie zdecydować, czy rozegrać dodatkową rundę.", footer:"Koło pełne pomysłów na gry", footer2:"Dla grup, opiekunów i animatorów",
+        scrollTop:"Przewiń na górę ↑",copyright:"© 2026 Robert Kroll",version:"Wersja: 0.07",contact:"Kontakt:",role:"(Robert Kroll: WebDeveloper <.py .js .html .css .c++ .c#>)",names:["Zakręć ponownie","Szachy","Warcaby","Gra alternatywna – wariant A","Zak szalony labirynt","Ubongo","Karaoke na żywo","Chińczyk","Monopoly","Gra alternatywna – wariant B","Cluedo","Catan","Ryzyko","Carcassonne","Tabu","Gra alternatywna – wariant C"],
+        descriptions:["Zakręć kołem jeszcze raz.","Strategiczna gra planszowa dla dwóch osób.","Gra taktyczna z ruchami po przekątnej i biciem.","Pomysł na grę zaproponowany przez aplikację i możliwy do edycji.","Przygoda w labiryncie z przesuwanymi korytarzami.","Układanka polegająca na dopasowywaniu kształtów.","Śpiewajcie razem znane piosenki.","Gra planszowa z kostką i pionkami.","Gra handlowa i strategiczna o nieruchomościach.","Edytowalny pomysł na grę.","Gra dedukcyjna polegająca na rozwiązaniu zagadki.","Gra o surowcach, drogach i osadach.","Gra strategiczna o terytoriach i taktyce.","Gra kafelkowa polegająca na budowaniu krajobrazu.","Gra słowna polegająca na opisywaniu haseł.","Edytowalny pomysł na grę."]
+      },
+      es: {
+        pageTitle:"Gemeinsam-Aktiv – Juegos para mayores y animadores", mainTitle:"Gemeinsam-Aktiv", tagline:"¡Una vuelta para compartir nuestro tiempo!", subtitle:"16 ideas de juegos para mayores y animadores",
+        spin:"Girar ahora", soundOn:"🔊 Sonido: Activado", soundOff:"🔇 Sonido: Desactivado", soundTest:"▶ Probar sonido", volume:"Volumen",
+        helper:"La ruleta decidirá cuál será el próximo juego.", spinning:"La ruleta está girando …", braking:"La ruleta está frenando …", readyAgain:"¡Listos para otra ronda!",
+        resultKicker:"La ruleta ha decidido", continue:"Volver a la ruleta", overview:"Resumen", fields:"Las 16 casillas", tipTitle:"Consejo de animación",
+        tip:"Adapta los juegos a la edad, movilidad y tamaño del grupo. ¡Lo importante es disfrutar juntos!",
+        rulesEyebrow:"Reglas y adaptaciones", rulesTitle:"Reglas para jugar en grupo",
+        rulesIntro:"Elige un juego de la lista o gira la ruleta. Cada juego incluye materiales, número de participantes y desarrollo.",
+        rulesLabel:"Guía rápida del juego", materials:"Materiales", goal:"Objetivo", steps:"Cómo jugar", adapt:"Consejos para grupos de mayores y cuidados",
+        rulesNote:"Nota: Son resúmenes originales y breves, no reglamentos oficiales completos. Para casos especiales, consulta las reglas del fabricante.",
+        altEyebrow:"Tu idea de juego · editable", altIntro:"La aplicación propone una idea. Organizadores, cuidadores y animadores pueden editar el título y las reglas y guardarlos en este dispositivo.",
+        altName:"Nombre del juego", altRules:"Reglas y desarrollo", suggest:"Proponer otra idea", save:"Guardar cambios", reset:"Restaurar propuesta",
+        notSaved:"Cambios todavía no guardados.", localStorage:"Guardado local en este navegador. Para compartir entre dispositivos se necesita una base de datos común.",
+        alternativeChosen:"La aplicación ha elegido un juego alternativo. Abre las reglas de abajo para ver y editar la propuesta.",
+        actionGoal:"Elegir otro juego al azar.", actionStep1:"La persona responsable pulsa «Girar ahora» otra vez.", actionStep2:"La ruleta elige otra casilla.",
+        actionAdapt:"El grupo puede decidir si quiere jugar una ronda extra.", footer:"Una ruleta llena de ideas", footer2:"Para grupos, cuidados y animación",
+        scrollTop:"Volver arriba ↑",copyright:"© 2026 Robert Kroll",version:"Versión: 0.07",contact:"Contacto:",role:"(Robert Kroll: Desarrollador web <.py .js .html .css .c++ .c#>)",names:["Girar otra vez","Ajedrez","Damas","Juego alternativo – variante A","El laberinto mágico","Ubongo","Karaoke en directo","Parchís","Monopoly","Juego alternativo – variante B","Cluedo","Catán","Risk","Carcassonne","Tabú","Juego alternativo – variante C"],
+        descriptions:["La ruleta vuelve a girar.","Un juego estratégico de tablero para dos personas.","Un juego táctico de movimientos diagonales y capturas.","Idea sugerida por la aplicación y editable por el organizador.","Una aventura de laberinto con pasillos móviles.","Un rompecabezas de formas.","Cantad canciones conocidas juntos.","Un juego de dados y recorrido.","Un juego de compraventa de propiedades.","Idea de juego editable.","Un juego de deducción para resolver un misterio.","Un juego de recursos y asentamientos.","Un juego estratégico de territorios.","Un juego de colocar losetas para crear un paisaje.","Un juego de palabras y pistas prohibidas.","Idea de juego editable."]
+      },
+      it: {
+        pageTitle:"Gemeinsam-Aktiv – Giochi per anziani e animatori", mainTitle:"Gemeinsam-Aktiv", tagline:"Un giro per il nostro tempo insieme!", subtitle:"16 idee di gioco per anziani e animatori",
+        spin:"Gira ora", soundOn:"🔊 Audio: Attivo", soundOff:"🔇 Audio: Disattivo", soundTest:"▶ Prova audio", volume:"Volume",
+        helper:"La ruota sceglierà il prossimo gioco.", spinning:"La ruota sta girando …", braking:"La ruota sta rallentando …", readyAgain:"Pronti per un altro turno!",
+        resultKicker:"La ruota ha deciso", continue:"Torna alla ruota", overview:"In breve", fields:"Le 16 caselle", tipTitle:"Consiglio per l'animazione",
+        tip:"Adatta i giochi all'età, alla mobilità e alle dimensioni del gruppo. L'importante è divertirsi insieme!",
+        rulesEyebrow:"Regole e adattamenti", rulesTitle:"Regole per giocare insieme",
+        rulesIntro:"Scegli un gioco dall'elenco o gira la ruota. Ogni gioco include materiali, numero di partecipanti e svolgimento.",
+        rulesLabel:"Guida rapida al gioco", materials:"Materiali", goal:"Obiettivo", steps:"Come si gioca", adapt:"Consigli per gruppi di anziani e assistenza",
+        rulesNote:"Nota: sono brevi sintesi originali, non regolamenti ufficiali completi. Per i casi particolari valgono le regole del produttore.",
+        altEyebrow:"La tua idea di gioco · modificabile", altIntro:"L'app propone un'idea di gioco. Organizzatori, operatori e animatori possono modificare titolo e regole e salvarli su questo dispositivo.",
+        altName:"Nome del gioco", altRules:"Regole e svolgimento", suggest:"Proponi un'altra idea", save:"Salva modifiche", reset:"Ripristina proposta",
+        notSaved:"Modifiche non ancora salvate.", localStorage:"Salvato localmente in questo browser. Per condividere tra dispositivi serve un database comune.",
+        alternativeChosen:"L'app ha scelto un gioco alternativo. Apri le regole qui sotto per vedere e modificare la proposta.",
+        actionGoal:"Scegli un altro gioco a caso.", actionStep1:"Il conduttore preme di nuovo «Gira ora».", actionStep2:"La ruota seleziona un'altra casella.",
+        actionAdapt:"Il gruppo può decidere insieme se fare un altro turno.", footer:"Una ruota piena di idee", footer2:"Per gruppi, assistenza e animazione",
+        scrollTop:"Torna in alto ↑",copyright:"© 2026 Robert Kroll",version:"Versione: 0.07",contact:"Contatti:",role:"(Robert Kroll: Sviluppatore web <.py .js .html .css .c++ .c#>)",names:["Gira ancora","Scacchi","Dama","Gioco alternativo – variante A","Il labirinto magico","Ubongo","Karaoke dal vivo","Non t'arrabbiare","Monopoly","Gioco alternativo – variante B","Cluedo","I coloni di Catan","Risiko","Carcassonne","Tabù","Gioco alternativo – variante C"],
+        descriptions:["La ruota gira un'altra volta.","Un gioco da tavolo strategico per due persone.","Un gioco tattico con mosse diagonali e catture.","Idea proposta dall'app e modificabile dall'organizzatore.","Un'avventura in un labirinto con corridoi mobili.","Un rompicapo di forme da comporre.","Cantate insieme canzoni conosciute.","Un gioco con dadi e pedine.","Un gioco di compravendita e strategia immobiliare.","Idea di gioco modificabile.","Un gioco deduttivo per risolvere un mistero.","Un gioco di risorse, strade e insediamenti.","Un gioco strategico sui territori.","Un gioco di tessere per costruire un paesaggio.","Un gioco di parole con indizi vietati.","Idea di gioco modificabile."]
+      },
+      fr: {
+        pageTitle:"Gemeinsam-Aktiv – Jeux pour seniors et animateurs", mainTitle:"Gemeinsam-Aktiv", tagline:"Un tour pour partager un moment ensemble !", subtitle:"16 idées de jeux pour seniors et animateurs",
+        spin:"Lancer la roue", soundOn:"🔊 Son : activé", soundOff:"🔇 Son : désactivé", soundTest:"▶ Tester le son", volume:"Volume",
+        helper:"La roue choisira le prochain jeu.", spinning:"La roue tourne …", braking:"La roue ralentit …", readyAgain:"Prêts pour une nouvelle manche !",
+        resultKicker:"La roue a décidé", continue:"Retour à la roue", overview:"En un coup d'œil", fields:"Les 16 cases", tipTitle:"Conseil d'animation",
+        tip:"Adaptez les jeux à l'âge, à la mobilité et à la taille du groupe. Le plus important est de partager un bon moment !",
+        rulesEyebrow:"Règles et adaptations", rulesTitle:"Règles pour jouer ensemble",
+        rulesIntro:"Choisissez un jeu dans la liste ou faites tourner la roue. Chaque jeu présente le matériel, le nombre de joueurs et le déroulement.",
+        rulesLabel:"Guide rapide du jeu", materials:"Matériel", goal:"Objectif", steps:"Déroulement", adapt:"Conseils pour les groupes de seniors et d'accompagnement",
+        rulesNote:"Remarque : il s'agit de résumés originaux et concis, et non de livrets de règles officiels complets. Les règles du fabricant s'appliquent aux cas particuliers.",
+        altEyebrow:"Votre idée de jeu · modifiable", altIntro:"L'application propose une idée de jeu. Les organisateurs, soignants et animateurs peuvent modifier le titre et les règles et les enregistrer sur cet appareil.",
+        altName:"Nom du jeu", altRules:"Règles et déroulement", suggest:"Proposer une autre idée", save:"Enregistrer", reset:"Restaurer la proposition",
+        notSaved:"Modifications non enregistrées.", localStorage:"Enregistré localement dans ce navigateur. Une base de données commune est nécessaire pour partager entre appareils.",
+        alternativeChosen:"L'application a choisi un jeu alternatif. Ouvrez les règles ci-dessous pour consulter et modifier la proposition.",
+        actionGoal:"Choisir un autre jeu au hasard.", actionStep1:"L'animateur appuie à nouveau sur « Lancer la roue ».", actionStep2:"La roue choisit une autre case.",
+        actionAdapt:"Le groupe peut décider ensemble de jouer ou non un tour supplémentaire.", footer:"Une roue pleine d'idées de jeux", footer2:"Pour les groupes, l'accompagnement et l'animation",
+        scrollTop:"Remonter en haut ↑",copyright:"© 2026 Robert Kroll",version:"Version : 0.07",contact:"Contact :",role:"(Robert Kroll : Développeur web <.py .js .html .css .c++ .c#>)",names:["Rejouer","Échecs","Dames","Jeu alternatif – variante A","Le labyrinthe magique","Ubongo","Karaoké en direct","Petits chevaux","Monopoly","Jeu alternatif – variante B","Cluedo","Les Colons de Catane","Risk","Carcassonne","Tabou","Jeu alternatif – variante C"],
+        descriptions:["La roue tourne une nouvelle fois.","Un jeu de stratégie pour deux personnes.","Un jeu tactique avec déplacements diagonaux et prises.","Idée proposée par l'application et modifiable par l'organisateur.","Une aventure dans un labyrinthe aux couloirs mobiles.","Un jeu de formes à assembler.","Chantez ensemble des chansons connues.","Un jeu de dés et de parcours.","Un jeu de commerce et de propriétés.","Idée de jeu modifiable.","Un jeu de déduction pour résoudre une énigme.","Un jeu de ressources, de routes et de colonies.","Un jeu stratégique de conquête de territoires.","Un jeu de tuiles pour construire un paysage.","Un jeu de devinettes avec des mots interdits.","Idée de jeu modifiable."]
+      }
+    };
+    let currentLanguage = "de";
+    function t(key) { return translations[currentLanguage][key] || translations.de[key] || key; }
+    function gameName(game) { return translations[currentLanguage].names[games.indexOf(game)] || game.name; }
+    function gameDescription(game) { return translations[currentLanguage].descriptions[games.indexOf(game)] || game.description; }
+    function applyLanguage(lang) {
+      currentLanguage = translations[lang] ? lang : "de";
+      const d = translations[currentLanguage];
+      document.documentElement.lang = currentLanguage;
+      document.title = d.pageTitle;
+      const set = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+      set("languageLabel", ({de:"Sprache",en:"Language",pl:"Język",es:"Idioma",it:"Lingua",fr:"Langue"})[lang]);
+      set("mainTitle", d.mainTitle); set("tagline", d.tagline); set("subtitle", d.subtitle);
+      set("scrollTopButton", d.scrollTop); set("footerCopyright", d.copyright);
+      set("footerVersion", d.version); set("footerContact", d.contact); set("footerRole", d.role);
+      set("fontScaleLabel", ({de:"Schriftgröße",en:"Font size",pl:"Rozmiar czcionki",es:"Tamaño de letra",it:"Dimensione carattere",fr:"Taille du texte"})[lang]);
+      set("spinButtonLabel", d.spin);
+      set("soundToggle", soundEnabled ? d.soundOn : d.soundOff);
+      set("soundTest", d.soundTest); set("soundVolumeLabel", d.volume);
+      set("helperText", d.helper); set("resultKicker", d.resultKicker); set("closeResult", d.continue);
+      set("overviewTitle", d.overview); set("fieldsTitle", d.fields); set("tipTitle", d.tipTitle); set("tipText", d.tip);
+      set("rulesEyebrow", d.rulesEyebrow); set("rulesHeading", d.rulesTitle); set("rulesIntroText", d.rulesIntro);
+      set("ruleCategory", d.rulesLabel); set("materialsHeading", d.materials); set("goalHeading", d.goal); set("stepsHeading", d.steps); set("adaptHeading", d.adapt);
+      set("rulesNote", d.rulesNote); set("altEyebrow", d.altEyebrow); set("altIntro", d.altIntro);
+      set("alternativeNameLabel", d.altName); set("alternativeRulesLabel", d.altRules);
+      set("suggestAlternative", d.suggest); set("saveAlternative", d.save); set("resetAlternative", d.reset);
+      set("saveStatus", d.notSaved); set("storageNote", d.localStorage); set("footerText", d.footer); set("footerText2", d.footer2);
+      document.querySelectorAll(".game-pick").forEach((button, index) => {
+        const name = button.querySelector(".game-name"); if(name) name.textContent = d.names[index];
+      });
+      document.querySelectorAll(".wheel-label-content b").forEach((label,index) => label.textContent = d.names[index]);
+      const selectedRuleTitle = document.getElementById("ruleTitle");
+      if (selectedRuleTitle && !alternativeEditor.hidden) {
+        document.getElementById("alternativeHeading").textContent = d.names[games.findIndex(g => g.alternative === activeAlternative)];
+      } else if (selectedRuleTitle && !rulesCard.hidden) {
+        const idx = games.findIndex(g => g.name === selectedRuleTitle.dataset.original || g.name === selectedRuleTitle.textContent);
+        if (idx >= 0) { selectedRuleTitle.dataset.original = games[idx].name; selectedRuleTitle.textContent = d.names[idx]; }
+      }
+      if (!resultCard.hidden) {
+        const gameIndex = games.findIndex(g => g.name === resultTitle.dataset.original || g.name === resultTitle.textContent);
+        if (gameIndex >= 0) { resultTitle.textContent=d.names[gameIndex]; resultTitle.dataset.original=games[gameIndex].name; resultDescription.textContent=d.descriptions[gameIndex]; }
+      }
+    }
+
+    const wheel = document.getElementById("wheel");
+    const labels = document.getElementById("wheelLabels");
+    const gameList = document.getElementById("gameList");
+    const spinButton = document.getElementById("spinButton");
+    const resultCard = document.getElementById("resultCard");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDescription = document.getElementById("resultDescription");
+    const helperText = document.getElementById("helperText");
+    const rulesCard = document.getElementById("rulesCard");
+    const alternativeEditor = document.getElementById("alternativeEditor");
+    const alternativeTitle = document.getElementById("alternativeTitle");
+    const alternativeRules = document.getElementById("alternativeRules");
+    const saveStatus = document.getElementById("saveStatus");
+    let rotation = 0;
+    let spinning = false;
+    let activeAlternative = "A";
+    let soundEnabled = true;
+    const audio = {
+      spin: document.getElementById("soundSpin"),
+      accelerate: document.getElementById("soundAccelerate"),
+      brake: document.getElementById("soundBrake"),
+      applause: document.getElementById("soundApplause")
+    };
+    audio.spin.loop = true;
+    audio.brake.loop = false; // Einmaliger Brems-Sound pro Bremsphase
+    const soundToggle = document.getElementById("soundToggle");
+    const soundVolume = document.getElementById("soundVolume");
+
+    function setAudioVolume() {
+      const volume = Number(soundVolume.value) / 100;
+      Object.values(audio).forEach(track => {
+        track.volume = volume;
+        track.muted = !soundEnabled;
+      });
+    }
+    function playSound(track, restart = true) {
+      if (!soundEnabled) return;
+      if (restart) track.currentTime = 0;
+      const playback = track.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {
+          helperText.textContent = "Sound blockiert? Bitte Sound einschalten und erneut auf „Jetzt drehen“ klicken.";
+        });
+      }
+    }
+    function stopSound(track) {
+      track.pause();
+      track.currentTime = 0;
+    }
+    setAudioVolume();
+    soundVolume.addEventListener("input", setAudioVolume);
+    document.getElementById("soundTest").addEventListener("click", () => {
+      if (!soundEnabled) {
+        soundEnabled = true;
+        soundToggle.textContent = "🔊 Sound: Ein";
+        soundToggle.setAttribute("aria-pressed", "true");
+      }
+      playSound(audio.applause);
+      helperText.textContent = "Soundtest: Applaus wird abgespielt.";
+    });
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊 Sound: Ein" : "🔇 Sound: Aus";
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      if (!soundEnabled) Object.values(audio).forEach(stopSound);
+      setAudioVolume();
+    });
+
+    const slice = 360 / games.length;
+    const gradient = games.map((game, index) =>
+      `${game.color} ${index * slice}deg ${(index + 1) * slice}deg`
+    ).join(", ");
+    wheel.style.background = `conic-gradient(from ${-slice / 2}deg, ${gradient})`;
+
+    games.forEach((game, index) => {
+      const label = document.createElement("div");
+      label.className = "wheel-label";
+      label.style.transform = `rotate(${index * slice}deg)`;
+      label.innerHTML = `<span class="wheel-label-content"><b>${gameName(game)}</b><i class="wheel-game-icon" aria-hidden="true">${game.icon}</i></span>`;
+      labels.appendChild(label);
+
+      const item = document.createElement("li");
+      const pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "game-pick";
+      pick.innerHTML = `<span class="list-number">${index + 1}</span><span class="game-icon" aria-hidden="true">${game.icon}</span><span class="game-name">${game.name}</span>`;
+      pick.addEventListener("click", () => showRules(index));
+      item.appendChild(pick);
+      gameList.appendChild(item);
+    });
+
+    function getAlternative(key) {
+      return { ...alternativeDefaults[key], ...(savedAlternatives[key] || {}) };
+    }
+
+    function showRules(index) {
+      const game = games[index];
+      if (game.alternative) {
+        activeAlternative = game.alternative;
+        const data = getAlternative(activeAlternative);
+        rulesCard.hidden = true;
+        alternativeEditor.hidden = false;
+        document.getElementById("alternativeHeading").textContent = `Alternatives Spiel – Variante ${activeAlternative}`;
+        alternativeTitle.value = data.title;
+        alternativeRules.value = data.rules;
+        saveStatus.textContent = savedAlternatives[activeAlternative] ? "Gespeicherte Variante geladen." : "Vorschlag geladen – du kannst ihn jetzt bearbeiten.";
+        document.getElementById("rulesHeading").scrollIntoView({ behavior:"smooth", block:"start" });
+      } else if (game.name === "Noch einmal drehen") {
+        alternativeEditor.hidden = true;
+        rulesCard.hidden = false;
+        document.getElementById("ruleCategory").textContent = "Glücksrad-Aktion";
+        document.getElementById("ruleTitle").dataset.original = game.name;
+        document.getElementById("ruleTitle").textContent = gameName(game);
+        document.getElementById("ruleMeta").textContent = "Sofortige Zusatzrunde";
+        document.getElementById("ruleMaterials").textContent = "Das Glücksrad.";
+        document.getElementById("ruleGoal").textContent = "Eine weitere Spielidee zufällig auswählen.";
+        document.getElementById("ruleSteps").innerHTML = "<li>Die Spielleitung drückt erneut auf „Jetzt drehen“.</li><li>Das Rad wählt ein weiteres Feld aus.</li>";
+        document.getElementById("ruleAdapt").textContent = "Die Gruppe kann gemeinsam entscheiden, ob sie die Zusatzrunde spielen möchte.";
+      } else {
+        alternativeEditor.hidden = true;
+        rulesCard.hidden = false;
+        const rule = rules[game.name];
+        document.getElementById("ruleCategory").textContent = "Kompakte Spielanleitung";
+        document.getElementById("ruleTitle").dataset.original = game.name;
+        document.getElementById("ruleTitle").textContent = gameName(game);
+        document.getElementById("ruleMeta").textContent = rule.meta;
+        document.getElementById("ruleMaterials").textContent = rule.materials;
+        document.getElementById("ruleGoal").textContent = rule.goal;
+        document.getElementById("ruleSteps").innerHTML = rule.steps.map(step => `<li>${step}</li>`).join("");
+        document.getElementById("ruleAdapt").textContent = rule.adapt;
+      }
+      document.getElementById("rulesHeading").scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    function suggestAlternative() {
+      const suggestions = {
+        A: [
+          {title:"Bilder-Bingo",rules:"Der Spielleiter verteilt Bingo-Karten mit einfachen Bildern oder Begriffen. Er zeigt oder nennt nacheinander passende Begriffe. Wer eine Reihe vervollständigt, meldet sich. Vor jeder Runde wird eine Regel geändert: statt einer Reihe zählen Ecken, statt Bilder werden Geräusche genannt oder die Gruppe spielt kooperativ."},
+          {title:"Wer bin ich? – Erinnerungsedition",rules:"Eine bekannte Person, Figur oder ein Gegenstand wird beschrieben, ohne den Namen zu nennen. Die Gruppe errät die Lösung gemeinsam. Der Spielleiter ändert pro Runde eine Regel: nur Ja/Nein-Fragen, drei Hinweise, oder die Lösung wird pantomimisch dargestellt."},
+          {title:"Sortier-Rallye",rules:"Die Gruppe sortiert Karten oder Gegenstände nach einem Merkmal, etwa Farbe, Jahreszeit oder Verwendungszweck. In jeder Runde ändert der Spielleiter das Sortiermerkmal oder lässt die Gruppe ein eigenes Kriterium erfinden."}
+        ],
+        B: [
+          {title:"Sitz-Tanz mit Bewegungswürfel",rules:"Ein Würfel oder Karten bestimmen einfache Bewegungen im Sitzen: Hände klatschen, Schultern bewegen, Füße tippen oder Arme sanft heben. Der Spielleiter ändert vor jeder Runde eine Regel, etwa Tempo, Reihenfolge oder die Bewegungsauswahl. Jede Person macht nur mit, soweit es angenehm und sicher ist."},
+          {title:"Ballon in Bewegung",rules:"Ein leichter Ballon wird im Sitzen langsam in der Runde weitergespielt. Ziel ist, ihn gemeinsam möglichst lange in der Luft zu halten. Der Spielleiter verändert pro Runde eine Regel: nur mit einer Hand, Namen vor dem Zuspiel nennen oder die Richtung wechseln. Auf ausreichend Platz und individuelle Sicherheit achten."},
+          {title:"Musik-Stopp und Gesten",rules:"Während Musik läuft, werden einfache Gesten oder Bewegungen ausgeführt. Bei Musikstopp zeigt die Spielleitung eine freundliche Aufgabe, zum Beispiel winken oder ein Tier darstellen. Jede Runde wird eine Regel geändert; niemand scheidet aus und alle Bewegungen bleiben freiwillig."}
+        ],
+        C: [
+          {title:"Sprichwort-Detektive",rules:"Der Spielleiter beginnt ein bekanntes Sprichwort oder liest eine kurze Redewendung vor. Die Gruppe ergänzt, erklärt die Bedeutung oder erfindet eine lustige neue Fortsetzung. Pro Runde wird eine Regel verändert: Sprichwörter zu einem Thema, nur Reim-Antworten oder gemeinsam eine Geschichte daraus machen."},
+          {title:"Die gemeinsame Urlaubsgeschichte",rules:"Die erste Person nennt einen Ort für eine Fantasiereise. Reihum ergänzt jede Person einen Satz dazu. Vor jeder Runde ändert der Spielleiter eine Regel: ein bestimmtes Wort muss vorkommen, die Geschichte spielt in einer anderen Jahreszeit oder jede Ergänzung enthält ein Geräusch."},
+          {title:"Geräusche-Raten",rules:"Der Spielleiter macht ein vertrautes Geräusch vor oder spielt eine kurze Aufnahme ab. Die Gruppe errät die Quelle und erzählt, wo sie das Geräusch kennt. In jeder Runde wird eine Regel geändert: Geräusch nachahmen, mehrere Geräusche kombinieren oder nur Hinweise mit Worten geben."}
+        ]
+      };
+      const options = suggestions[activeAlternative];
+      const choice = options[Math.floor(Math.random() * options.length)];
+      alternativeTitle.value = choice.title;
+      alternativeRules.value = choice.rules + "\\n\\nRegeländerung durch die Spielleitung: Vor jeder neuen Runde wird mindestens eine kleine Regel angepasst.";
+      saveStatus.textContent = "Neuer Vorschlag erstellt. Bitte prüfen und anschließend speichern.";
+    }
+
+    function saveAlternative() {
+      savedAlternatives[activeAlternative] = {
+        title: alternativeTitle.value.trim() || `Alternatives Spiel – Variante ${activeAlternative}`,
+        rules: alternativeRules.value.trim()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAlternatives));
+        saveStatus.textContent = "Gespeichert auf diesem Gerät. Die Variante bleibt in diesem Browser erhalten.";
+      } catch (error) {
+        saveStatus.textContent = "Speichern nicht möglich – eventuell ist der Browser-Speicher deaktiviert.";
+      }
+    }
+
+    function resetAlternative() {
+      if (!confirm("Gespeicherte Anpassungen für diese Variante verwerfen und den ursprünglichen Vorschlag laden?")) return;
+      delete savedAlternatives[activeAlternative];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAlternatives)); } catch (error) {}
+      const original = alternativeDefaults[activeAlternative];
+      alternativeTitle.value = original.title;
+      alternativeRules.value = original.rules;
+      saveStatus.textContent = "Ursprünglicher Vorschlag geladen. Noch nicht gespeichert.";
+    }
+
+    function spin() {
+      if (spinning) return;
+      spinning = true;
+      spinButton.disabled = true;
+      resultCard.hidden = true;
+      helperText.textContent = t("spinning");
+
+      const selectedIndex = Math.floor(Math.random() * games.length);
+      const targetAngle = 360 - (selectedIndex * slice);
+      const current = ((rotation % 360) + 360) % 360;
+      const alignment = ((targetAngle - current) % 360 + 360) % 360;
+
+      // Two adjoining CSS transitions: no timer gap between the fast and braking phases.
+      const fastEnd = rotation + 360 * 5 + alignment;
+      const finalEnd = fastEnd + 360;
+      let phase = 0;
+      playSound(audio.accelerate);
+      window.setTimeout(() => playSound(audio.spin), 100);
+
+      wheel.style.transition = "transform 4.5s linear";
+      rotation = fastEnd;
+      wheel.style.transform = `rotate(${fastEnd}deg)`;
+
+      const onPhaseEnd = (event) => {
+        if (event.propertyName !== "transform" || !spinning) return;
+        if (phase === 0) {
+          phase = 1;
+          stopSound(audio.spin);
+          stopSound(audio.brake);
+          audio.brake.loop = false;
+          playSound(audio.brake);
+          helperText.textContent = t("braking");
+          wheel.style.transition = "transform 4.5s cubic-bezier(.12,.72,.08,1)";
+          rotation = finalEnd;
+          wheel.style.transform = `rotate(${finalEnd}deg)`;
+        } else {
+          wheel.removeEventListener("transitionend", onPhaseEnd);
+          stopSound(audio.spin);
+          stopSound(audio.brake);
+          const chosen = games[selectedIndex];
+          resultTitle.textContent = gameName(chosen);
+          resultDescription.textContent = chosen.alternative
+            ? t("alternativeChosen")
+            : gameDescription(chosen);
+          resultCard.hidden = false;
+          helperText.textContent = t("readyAgain");
+          spinButton.disabled = false;
+          spinning = false;
+          showRules(selectedIndex);
+          window.setTimeout(() => playSound(audio.applause), 120);
+        }
+      };
+      wheel.addEventListener("transitionend", onPhaseEnd);
+    }
+
+    document.getElementById("suggestAlternative").addEventListener("click", suggestAlternative);
+    document.getElementById("saveAlternative").addEventListener("click", saveAlternative);
+    document.getElementById("resetAlternative").addEventListener("click", resetAlternative);
+    alternativeTitle.addEventListener("input", () => saveStatus.textContent = "Änderungen noch nicht gespeichert.");
+    alternativeRules.addEventListener("input", () => saveStatus.textContent = "Änderungen noch nicht gespeichert.");
+    spinButton.addEventListener("click", spin);
+    document.getElementById("closeResult").addEventListener("click", () => {
+      resultCard.hidden = true;
+      helperText.textContent = "Bereit für die nächste Runde?";
+    });
+    document.getElementById("languageSelect").addEventListener("change", event => applyLanguage(event.target.value));
+    const fontScale = document.getElementById("fontScale");
+    function applyFontScale(value) {
+      const pct = Number(value);
+      const px = 8 + (pct - 1) * (22 / 99);
+      document.documentElement.style.setProperty("--app-font-size", `${px}px`);
+      document.getElementById("fontScaleValue").textContent = `${pct}%`;
+      document.documentElement.style.setProperty("--font-scale", String(px / 16));
+    }
+    fontScale.addEventListener("input", event => applyFontScale(event.target.value));
+    applyFontScale(fontScale.value);
+    applyLanguage("de");
+    showRules(2);
+  </script>
+</body>
+</html>
+    document.getElementById("scrollTopButton")?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
