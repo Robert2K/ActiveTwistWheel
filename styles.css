@@ -1230,3 +1230,483 @@ html, body, body * { font-family: Arial, sans-serif; }
   }
   .motivation-workspace { margin-top: 0; }
 }
+
+
+/* Profilbild-Steuerung: aus der Radmitte in die obere Sound-Leiste verschoben. */
+.sound-controls-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
+
+
+
+
+@media (max-width: 480px) {
+  .wheel-label-content .wheel-game-icon { width: 33px !important; height: 33px !important; font-size: clamp(25.5px, 6vw, 34.5px) !important; }
+}
+@media (max-width: 700px) {
+  
+
+
+/* Button „Nach oben scrollen“ doppelt so groß darstellen. */
+.site-footer .scroll-top-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em !important;
+  padding: 1em 2em !important;
+  min-height: 3em;
+  min-width: 2em;
+  cursor: pointer;
+  text-decoration: none;
+}
+}
+
+
+/* UI/UX nach Referenz: Lauftext, kompakte Sound-Steuerung und Profilkarte links unter der Leiste. */
+.top-settings { position: relative; }
+.sound-setting-top { flex: 1 1 620px; min-width: 0; }
+.sound-controls-top { justify-content: flex-start; flex-wrap: nowrap; gap: 8px; min-height: 36px; }
+.ticker-shell { flex: 1 1 250px; min-width: 150px; height: 34px; display: flex; align-items: center; overflow: hidden; border: 1px solid rgba(245,207,103,.42); border-radius: 11px; background: rgba(35,22,56,.82); }
+.ticker-caption { flex: 0 0 auto; padding: 0 10px; color: #fff3d0; font: 800 12px Arial,sans-serif; }
+.ticker-window { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; }
+.ticker-track { display: flex; width: max-content; animation: atwTickerScroll 24s linear infinite; will-change: transform; }
+.ticker-copy { display: inline-flex; flex: 0 0 auto; padding-right: 55px; font: 800 12px Arial,sans-serif; letter-spacing: .15px; }
+.ticker-blend {
+  display: inline;
+  color: transparent;
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: atwTickerShimmer 5.5s ease-in-out infinite alternate;
+  text-shadow: 0 0 5px rgba(53,224,208,.16);
+}
+.ticker-blend.teal-to-gold {
+  background-image: linear-gradient(90deg, #35e0d0 0%, #54dfc9 38%, #a9d99a 65%, #f2c85e 100%);
+}
+.ticker-blend.gold-to-teal {
+  background-image: linear-gradient(90deg, #f2c85e 0%, #e8d078 38%, #9cddaa 65%, #35e0d0 100%);
+}
+@keyframes atwTickerShimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes atwTickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation-duration: 120s; } }
+
+/* Der Sprunglink zum Seitenanfang behält die bisherige Button-Optik. */
+.site-footer a.scroll-top-button { display: inline-block; text-decoration: none; text-align: center; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; }
+
+/* Footer-Button: weiße Schrift, klarer Rahmen und ovale Ecken. */
+.site-footer a.scroll-top-button {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  border: 2px solid rgba(255,255,255,.9) !important;
+  border-radius: 999px !important;
+  background: rgba(35,22,56,.92) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.site-footer a.scroll-top-button:hover,
+.site-footer a.scroll-top-button:focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  border-color: #ffffff !important;
+  background: rgba(65,43,91,.98) !important;
+}
+
+
+/* Profilbild-Fenster um 50 Prozent vergrößert, einschließlich Inhalt und Bedienelementen. */
+
+
+
+/* Profilbild-Bedienfeld nach Referenz: Vorschau links, übersetzte Aktionen rechts. */
+
+
+
+
+
+
+
+
+
+/* Profilbild-Vorschau: Bild füllt den linken Rahmen und überdeckt die Beschriftung. */
+
+
+
+
+
+
+
+/* Hinweis zur Bildgröße: drei sauber getrennte, zentrierte Zeilen. */
+
+
+
+/* Rundes WebDev-Logo in der Mitte des Glücksrads. */
+.wheel-center {
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: 0 0 0 4px rgba(62,32,72,.85), 0 4px 18px rgba(0,0,0,.4);
+}
+.wheel-center .wheel-center-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 50%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Der Footer-Button führt zuverlässig zum Anfang der gesamten Webseite. */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Separater Lauftext oben links – außerhalb des Einstellungsrahmens. */
+.top-ticker-row {
+  width: min(900px, calc(100% - 36px));
+  margin: 10px 18px 0;
+  display: block;
+  position: relative;
+  z-index: 5;
+}
+.top-ticker-row .ticker-shell {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.top-ticker-row .ticker-copy {
+  font-size: 11px;
+}
+.top-settings {
+  margin-top: 6px;
+}
+@media (max-width: 700px) {
+  .top-ticker-row {
+    width: calc(100% - 24px);
+    margin: 8px 12px 0;
+  }
+  .top-ticker-row .ticker-shell { height: 26px; }
+}
+
+
+/* Lauftext separat ganz oben links – kein Rahmen, keine Box, kein Hintergrund. */
+.top-ticker-row {
+  display: block !important;
+  position: relative !important;
+  width: min(1000px, calc(100% - 32px)) !important;
+  max-width: 1000px !important;
+  margin: 8px 16px 2px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+.top-ticker-row .ticker-shell,
+.top-ticker-row .ticker-window {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+.top-ticker-row .ticker-track {
+  width: max-content !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+}
+.top-ticker-row .ticker-copy {
+  font-size: 11px !important;
+  line-height: 24px !important;
+  font-weight: 800 !important;
+  padding-right: 55px !important;
+}
+.top-settings {
+  margin-top: 4px !important;
+}
+@media (max-width: 700px) {
+  .top-ticker-row {
+    width: calc(100% - 24px) !important;
+    margin: 7px 12px 2px !important;
+  }
+  .top-ticker-row .ticker-shell,
+  .top-ticker-row .ticker-window { height: 22px !important; }
+  .top-ticker-row .ticker-copy { line-height: 22px !important; font-size: 10px !important; }
+}
+
+
+/* Footer: vier separate Zeilen in hellem Violett; LinkedIn bleibt anklickbar. */
+footer .footer-meta {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #d8c5f4;
+  text-align: center;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+footer .footer-line {
+  display: block;
+  width: 100%;
+  color: #d8c5f4;
+}
+footer .footer-meta strong,
+footer .footer-meta span {
+  color: #d8c5f4;
+}
+footer .footer-meta .footer-link {
+  color: #e6d5ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+footer .footer-meta .footer-link:hover {
+  color: #ffffff;
+}
+
+
+/* Lauftext: exakt eine horizontale Zeile statt mehrfacher, umgebrochener Textblöcke. */
+.top-ticker-row,
+.top-ticker-row .ticker-shell,
+.top-ticker-row .ticker-window {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  height: 24px !important;
+  max-height: 24px !important;
+}
+.top-ticker-row .ticker-track {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  width: max-content !important;
+  height: 24px !important;
+}
+.top-ticker-row .ticker-copy {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  width: max-content !important;
+  height: 24px !important;
+  line-height: 24px !important;
+}
+.top-ticker-row .ticker-blend {
+  display: inline !important;
+  white-space: pre !important;
+}
+
+
+/* Footer-Schrift um 50 Prozent vergrößert. */
+.site-footer .footer-meta {
+  font-size: 1.23rem !important;
+  line-height: 1.45 !important;
+  gap: 5px !important;
+}
+.site-footer .footer-line,
+.site-footer .footer-meta strong,
+.site-footer .footer-meta span,
+.site-footer .footer-meta .footer-link {
+  font-size: inherit !important;
+}
+
+/* "Nach oben scrollen": weiße Schrift auf grauer, abgerundeter Schaltfläche. */
+.site-footer a.scroll-top-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 1.23rem !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  background: #777777 !important;
+  border: 1px solid #a6a6a6 !important;
+  border-radius: 999px !important;
+  padding: 11px 24px !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.28) !important;
+}
+.site-footer a.scroll-top-button:hover,
+.site-footer a.scroll-top-button:focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #666666 !important;
+  border-color: #c4c4c4 !important;
+}
+
+
+/* Lauftext direkt links neben "Sound: Ein" innerhalb der oberen Menüleiste. */
+.top-settings .sound-setting-top {
+  flex: 1 1 760px !important;
+  min-width: 0 !important;
+}
+.top-settings .sound-controls-top {
+  display: flex !important;
+  align-items: center !important;
+  flex-flow: row nowrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.top-settings .top-inline-ticker {
+  order: 0 !important;
+  flex: 1 1 320px !important;
+  min-width: 160px !important;
+  max-width: 520px !important;
+  height: 34px !important;
+  margin: 0 2px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+.top-settings .top-inline-ticker .ticker-window {
+  display: block !important;
+  width: 100% !important;
+  height: 28px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+.top-settings .top-inline-ticker .ticker-track {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  width: max-content !important;
+  height: 28px !important;
+  white-space: nowrap !important;
+}
+.top-settings .top-inline-ticker .ticker-copy {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  flex-flow: row nowrap !important;
+  width: max-content !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+}
+@media (max-width: 900px) {
+  .top-settings .sound-controls-top {
+    flex-wrap: wrap !important;
+  }
+  .top-settings .top-inline-ticker {
+    flex: 1 1 100% !important;
+    max-width: none !important;
+    order: -1 !important;
+  }
+}
+
+/* ===== Separates Lauftext-Fenster ganz oben =====
+   Goldener Rahmen, abgerundete Ecken, türkisfarbener Text mit
+   fließendem Farbverlauf zu Gold. Die Bewegung wird per JavaScript
+   auf etwa fünf Zeichen pro Sekunde gesetzt. */
+.site-ticker-frame {
+  position: relative;
+  width: min(1500px, calc(100% - 36px));
+  margin: 16px auto 0;
+  padding: 7px 14px;
+  border: 2px solid rgba(245, 207, 103, .88);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(45, 29, 68, .96), rgba(26, 17, 45, .96));
+  box-shadow:
+    0 0 0 1px rgba(255, 244, 181, .22),
+    0 8px 28px rgba(0, 0, 0, .30),
+    inset 0 0 20px rgba(245, 207, 103, .09);
+  overflow: hidden;
+}
+.site-ticker-frame .ticker-window {
+  display: block;
+  width: 100%;
+  height: 30px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.site-ticker-frame .ticker-track {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  width: max-content;
+  height: 30px;
+  will-change: transform;
+  animation-name: atwTickerScroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.site-ticker-frame .ticker-copy {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 30px;
+  padding-right: 64px;
+  font: 800 15px/30px Arial, sans-serif;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.site-ticker-frame .ticker-blend {
+  display: inline;
+  color: transparent;
+  background-image: linear-gradient(90deg, #35e0d0 0%, #5fe1c8 34%, #b8dc91 66%, #f2c85e 100%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: atwTickerShimmer 5.5s ease-in-out infinite alternate;
+  text-shadow: none;
+  filter: drop-shadow(0 0 5px rgba(53, 224, 208, .18));
+}
+@media (max-width: 700px) {
+  .site-ticker-frame {
+    width: calc(100% - 24px);
+    margin-top: 10px;
+    padding: 5px 10px;
+    border-radius: 13px;
+  }
+
+  .site-ticker-frame .ticker-window,
+  .site-ticker-frame .ticker-track,
+  .site-ticker-frame .ticker-copy {
+    height: 26px;
+    
+  }
+  .site-ticker-frame .ticker-copy {
+    font-size: 13px;
+    line-height: 26px;
+    padding-right: 48px;
+  }
+}
